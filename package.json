@@ -1,8 +1,7 @@
 {
 	"name": "@mercuryworkshop/proxy-transports",
-	"version": "1.0.2",
+	"version": "2.0.0",
 	"description": "A universal interface for designing \"transports\", i.e. ways of sending https+wss traffic from the browser through a proxy.",
-	"type": "module",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/MercuryWorkshop/proxy-transports.git"
@@ -11,20 +10,22 @@
 	"bugs": "https://github.com/MercuryWorkshop/proxy-transports/issues",
 	"license": "MIT",
 	"scripts": {
-		"build": "rollup -c",
-		"watch": "rollup -cw",
-		"prepack": "npm run build"
+		"check": "tsc"
 	},
+	"types": "./index.d.ts",
 	"exports": {
 		".": {
-			"types": "./dist/index.d.ts",
-			"import": "./dist/index.mjs",
-			"require": "./dist/index.js"
+			"types": "./index.d.ts",
+			"import": "./index.mjs",
+			"default": "./index.js"
 		}
 	},
-	"files": ["dist", "README", "LICENSE"],
+	"files": [
+		"index.d.ts",
+		"index.mjs",
+		"index.js"
+	],
 	"devDependencies": {
-		"rollup": "^4.24.0",
-		"rollup-plugin-typescript2": "^0.36.0"
+		"typescript": "^6.0.3"
 	}
 }
